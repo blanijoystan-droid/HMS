@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Medicare</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        
+        .appointment-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e7f3ff;
+        }
+        
+        .header h1 {
+            color: #2a5885;
+            margin: 0 0 10px 0;
+            font-size: 32px;
+        }
+        
+        .appointment-form label {
+            font-weight: 600;
+            color: #2a5885;
+            margin-bottom: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+        }
+        
+        .form-control:focus {
+            border-color: #2a5885;
+            box-shadow: 0 0 0 0.2rem rgba(42, 88, 133, 0.25);
+        }
+        
+        .btn-primary {
+            background-color: #2a5885;
+            border-color: #2a5885;
+            padding: 12px 20px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1e3c64;
+            border-color: #1e3c64;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2a5885;
+            text-decoration: none;
+        }
+        
+        .back-button:hover {
+            text-decoration: underline;
+        }
+        
+        .back-button i {
+            margin-right: 5px;
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 10px;
+            border: none;
+        }
+        
+        .modal-header {
+            background-color: #2a5885;
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .appointment-detail {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .appointment-detail:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #2a5885;
+        }
+        
+        .confirmation-box {
+            background-color: #e7f3ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .confirmation-box h4 {
+            color: #2a5885;
+            margin-top: 0;
+        }
+        
+        .confirmation-box p {
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .appointment-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="appointment-container">
+        <div class="header">
+            <h1><i class="fas fa-calendar-check"></i> Book Your Appointment</h1>
+            <p>Fill in the details below to schedule your appointment with our medical professionals</p>
+        </div>
+        
+        <form id="appointmentForm" class="appointment-form">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="patientName">Full Name*</label>
+                        <input type="text" class="form-control" id="patientName" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="patientPhone">Phone Number*</label>
+                        <input type="tel" class="form-control" id="patientPhone" placeholder="Enter your phone number" required>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="patientEmail">Email</label>
+                        <input type="email" class="form-control" id="patientEmail" placeholder="Enter your email">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="patientAge">Age*</label>
+                        <input type="number" class="form-control" id="patientAge" min="0" max="120" placeholder="Enter your age" required>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="patientGender">Gender*</label>
+                        <select class="form-control" id="patientGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="appointmentDate">Preferred Date*</label>
+                        <input type="date" class="form-control" id="appointmentDate" required>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="appointmentTime">Preferred Time*</label>
+                        <select class="form-control" id="appointmentTime" required>
+                            <option value="">Select Time</option>
+                            <option value="Morning (10:00 AM - 01:00 PM)">Morning (10:00 AM - 01:00 PM)</option>
+                            <option value="Evening (06:00 PM - 08:00 PM)">Evening (06:00 PM - 08:00 PM)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="department">Department*</label>
+                        <select class="form-control" id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="General Medicine">General Medicine</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Gynecology">Gynecology</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="ENT">ENT</option>
+                            <option value="Dentistry">Dentistry</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="doctor">Doctor*</label>
+                <select class="form-control" id="doctor" required>
+                    <option value="">Select Doctor</option>
+                    <!-- Doctor options will be populated based on department selection -->
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="reasonForVisit">Reason for Visit</label>
+                <textarea class="form-control" id="reasonForVisit" rows="3" placeholder="Briefly describe your symptoms or reason for visit"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Previous Medical History</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="diabetes">
+                    <label class="form-check-label" for="diabetes">Diabetes</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="hypertension">
+                    <label class="form-check-label" for="hypertension">Hypertension</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="heartDisease">
+                    <label class="form-check-label" for="heartDisease">Heart Disease</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="asthma">
+                    <label class="form-check-label" for="asthma">Asthma</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="other">
+                    <label class="form-check-label" for="other">Other</label>
+                    <input type="text" class="form-control mt-2" id="otherHistory" placeholder="Please specify" style="display: none;">
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="na">
+                    <label class="form-check-label" for="na">Not Applicable</label>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block w-100"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+        </form>
+        
+        <a href="index.html" class="back-button"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-check-circle"></i> Appointment Confirmed</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="confirmation-box">
+                        <h4>Appointment Details</h4>
+                        <div id="appointmentDetails"></div>
+                    </div>
+                    <p class="mt-3">A confirmation has been sent to your contact details. Please arrive 15 minutes before your scheduled appointment time.</p>
+                    <p><strong>Note:</strong> Please bring any previous medical records or test reports related to your condition.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Doctor database by department
+        const doctorsByDepartment = {
+            "General Medicine": [
+                {id: "dr-mohammed-shareef", name: "Dr. Mohammed Shareef V"}
+            ],
+            "Cardiology": [
+                {id: "dr-sarah-thompson", name: "Dr. Sarah Thompson"},
+                {id: "dr-michael-ross", name: "Dr. Michael Ross"}
+            ],
+            "Orthopedics": [
+                {id: "dr-samuel-johnson", name: "Dr. Samuel Johnson"}
+            ],
+            "Pediatrics": [
+                {id: "dr-e-perryl", name: "Dr E Perry"},
+                {id: "dr-rajiv-kumar", name: "Dr. Rajiv Kumar"}
+            ],
+            "Gynecology": [
+                {id: "dr-ananya-patel", name: "Dr. Ananya patel "}
+            ],
+            "Neurology": [
+                {id: "dr-vikram-desai", name: "Dr. Vikram Desai"},
+                {id: "dr-arjun-nair", name: "Dr.  Arjun Nair"}
+            ],
+            "Dermatology": [
+                {id: "dr-poonam-desai", name: "Dr. Poonam Desai"}
+            ],
+            "ENT": [
+                {id: "dr-john-abraham", name: "Dr. John Abraham"}
+            ],
+            "Dentistry": [
+                {id: "dr-emily-wilson", name: "Dr. Emily Wilson"},
+                // {id: "dr-arjun-nair", name: "Dr. Arjun Nair"}
+            ]
+        };
+        
+        // Check for doctor parameter in URL
+        document.addEventListener("DOMContentLoaded", function() {
+            // Check if there's a doctor parameter in the URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const doctorId = urlParams.get('doctor');
+            
+            if (doctorId) {
+                // Find the doctor in our database
+                for (const [dept, doctors] of Object.entries(doctorsByDepartment)) {
+                    const doctor = doctors.find(d => d.id === doctorId);
+                    if (doctor) {
+                        // Set the department
+                        document.getElementById('department').value = dept;
+                        
+                        // Trigger department change to load doctors
+                        updateDoctorsList(dept);
+                        
+                        // Set the doctor
+                        document.getElementById('doctor').value = doctorId;
+                        break;
+                    }
+                }
+            }
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').min = today;
+            
+            // Show/hide "Other" field for medical history
+            document.getElementById('other').addEventListener('change', function() {
+                document.getElementById('otherHistory').style.display = this.checked ? 'block' : 'none';
+            });
+        });
+        
+        // Update doctors list when department changes
+        document.getElementById('department').addEventListener('change', function() {
+            const selectedDepartment = this.value;
+            updateDoctorsList(selectedDepartment);
+        });
+        
+        function updateDoctorsList(department) {
+            const doctorSelect = document.getElementById('doctor');
+            
+            // Clear previous options
+            doctorSelect.innerHTML = '<option value="">Select Doctor</option>';
+            
+            if (!department) {
+                return;
+            }
+            
+            // Get doctors for selected department
+            const doctors = doctorsByDepartment[department] || [];
+            
+            // Add doctor options
+            doctors.forEach(doctor => {
+                const option = document.createElement('option');
+                option.value = doctor.id;
+                option.textContent = doctor.name;
+                doctorSelect.appendChild(option);
+            });
+            
+            // If only one doctor, select them automatically
+            if (doctors.length === 1) {
+                doctorSelect.value = doctors[0].id;
+            }
+        }
+        
+        // Form submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                patientName: document.getElementById('patientName').value,
+                patientPhone: document.getElementById('patientPhone').value,
+                patientEmail: document.getElementById('patientEmail').value || 'Not provided',
+                patientAge: document.getElementById('patientAge').value,
+                patientGender: document.getElementById('patientGender').value,
+                appointmentDate: document.getElementById('appointmentDate').value,
+                appointmentTime: document.getElementById('appointmentTime').value,
+                department: document.getElementById('department').value,
+                doctorId: document.getElementById('doctor').value,
+                doctorName: document.getElementById('doctor').options[document.getElementById('doctor').selectedIndex].text,
+                reasonForVisit: document.getElementById('reasonForVisit').value || 'Not specified',
+                medicalHistory: getMedicalHistory(),
+                bookingTime: new Date().toLocaleString(),
+                appointmentId: generateAppointmentId()
+            };
+            
+            // Display confirmation
+            showConfirmation(formData);
+        });
+        
+        function getMedicalHistory() {
+            const history = [];
+            if (document.getElementById('diabetes').checked) history.push('Diabetes');
+            if (document.getElementById('hypertension').checked) history.push('Hypertension');
+            if (document.getElementById('heartDisease').checked) history.push('Heart Disease');
+            if (document.getElementById('asthma').checked) history.push('Asthma');
+            if (document.getElementById('na').checked) history.push('Not Applicable');
+            if (document.getElementById('other').checked) {
+                const otherText = document.getElementById('otherHistory').value;
+                if (otherText) history.push(otherText);
+            }
+            
+            return history.length > 0 ? history.join(', ') : 'None';
+        }
+        
+        function generateAppointmentId() {
+            return 'APT-' + Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+        }
+        
+        function showConfirmation(data) {
+            // Build appointment details HTML
+            let detailsHtml = `
+                <div class="appointment-detail">
+                    <span class="detail-label">Appointment ID:</span> ${data.appointmentId}
+                </div>
+                <div class="appointment-detail">
+                    <span class="detail-label">Patient:</span> ${data.patientName}
+                </div>
+                <div class="appointment-detail">
+                    <span class="detail-label">Contact:</span> ${data.patientPhone}
+                </div>
+                <div class="appointment-detail">
+                    <span class="detail-label">Doctor:</span> ${data.doctorName}
+                </div>
+                <div class="appointment-detail">
+                    <span class="detail-label">Department:</span> ${data.department}
+                </div>
+                <div class="appointment-detail">
+                    <span class="detail-label">Date & Time:</span> ${formatDate(data.appointmentDate)} | ${data.appointmentTime}
+                </div>
+                <div class="appointment-detail">
+                    <span class="detail-label">Reason for Visit:</span> ${data.reasonForVisit}
+                </div>
+                <div class="appointment-detail">
+                    <span class="detail-label">Booking Time:</span> ${data.bookingTime}
+                </div>
+            `;
+            
+            document.getElementById('appointmentDetails').innerHTML = detailsHtml;
+            
+            // Show modal
+            const confirmationModal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+            confirmationModal.show();
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+    </script>
+</body>
+</html>
